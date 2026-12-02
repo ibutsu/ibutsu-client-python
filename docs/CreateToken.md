@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **str** | The name given to this token | 
+**name** | **str** | The name given to this token. The name \&quot;login-token\&quot; is reserved. | 
 **expires** | **str** | The date and time when this token expires | 
 
 ## Example

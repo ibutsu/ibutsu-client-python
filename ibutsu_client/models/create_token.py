@@ -24,7 +24,9 @@ class CreateToken(BaseModel):
     CreateToken
     """
 
-    name: StrictStr = Field(description="The name given to this token")
+    name: StrictStr = Field(
+        description='The name given to this token. The name "login-token" is reserved.'
+    )
     expires: StrictStr | None = Field(description="The date and time when this token expires")
     __properties: ClassVar[list[str]] = ["name", "expires"]
 

@@ -85,6 +85,7 @@ class UserApi:
 
         _response_types_map: dict[str, str | None] = {
             "201": "Token",
+            "400": None,
             "401": None,
         }
         response_data = self.api_client.call_api(*_param, _request_timeout=_request_timeout)
@@ -145,6 +146,7 @@ class UserApi:
 
         _response_types_map: dict[str, str | None] = {
             "201": "Token",
+            "400": None,
             "401": None,
         }
         response_data = self.api_client.call_api(*_param, _request_timeout=_request_timeout)
@@ -205,6 +207,7 @@ class UserApi:
 
         _response_types_map: dict[str, str | None] = {
             "201": "Token",
+            "400": None,
             "401": None,
         }
         response_data = self.api_client.call_api(*_param, _request_timeout=_request_timeout)

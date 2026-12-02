@@ -12,7 +12,7 @@ Do not edit the class manually.
 import pytest
 
 from ibutsu_client.api.user_api import UserApi
-from ibutsu_client.exceptions import NotFoundException, ServiceException
+from ibutsu_client.exceptions import BadRequestException, NotFoundException, ServiceException
 from ibutsu_client.models.create_token import CreateToken
 from ibutsu_client.models.token import Token
 from ibutsu_client.models.token_list import TokenList
@@ -53,6 +53,20 @@ class TestUserApi:
 
         create_token = CreateToken(name="test-token", expires="2025-12-31")
         with pytest.raises((ServiceException, Exception)):  # Should raise unauthorized exception
+            api.add_token(create_token=create_token)
+
+    @pytest.mark.parametrize(
+        "create_mock_response",
+        [{"data": {"error": "reserved"}, "status": 400}],
+        indirect=True,
+    )
+    def test_add_token_reserved_name(self, mocker, create_mock_response):
+        """Test case for add_token - the login-token name is reserved and returns 400"""
+        api = UserApi()
+        mocker.patch.object(api.api_client, "call_api", return_value=create_mock_response)
+
+        create_token = CreateToken(name="login-token", expires="2025-12-31")
+        with pytest.raises(BadRequestException):
             api.add_token(create_token=create_token)
 
     @pytest.mark.parametrize(
